@@ -491,3 +491,188 @@ a.sy-enroll-value:hover { color: var(--sy-tone); text-decoration: underline; }
   .sy-trials { padding: 20px 16px; }
   .sy-btn { padding: 10px 16px; }
 }
+
+/* ============================================
+   专栏总览页（2026-12-09）
+   数据来自 data/columns.yaml，卡片全部由 series 自动聚合生成。
+   ============================================ */
+
+.sy-columns-page { padding-bottom: 3rem; }
+
+.sy-columns-lead {
+  max-width: 720px;
+  margin: 14px 0 0;
+  font-family: var(--sy-serif);
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--sy-ink-2);
+}
+
+.sy-columns-section { margin-top: 2.6rem; }
+
+.sy-columns-title {
+  margin: 0 0 6px;
+  font-family: var(--sy-serif);
+  font-size: 1.28rem;
+  font-weight: 600;
+  color: var(--sy-ink);
+}
+
+.sy-columns-note {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--sy-muted);
+}
+
+/* 卡片内的形态构成与最近更新时间 */
+.column-forms {
+  margin-top: 7px;
+  font-size: 0.77rem;
+  color: var(--sy-muted);
+}
+
+/* 篇数不够、先进「正在连载」的专栏 */
+.sy-column-minor-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.sy-column-minor {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 16px 18px;
+  background: var(--sy-surface);
+  border: 1px solid var(--sy-line);
+  border-radius: var(--sy-radius);
+}
+
+.sy-column-minor-name {
+  font-family: var(--sy-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--sy-ink);
+  text-decoration: none;
+}
+
+.sy-column-minor-name:hover { color: var(--sy-jade); }
+
+.sy-column-minor-intro {
+  margin: 6px 0 8px;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--sy-ink-2);
+}
+
+.sy-column-minor-meta {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--sy-muted);
+}
+
+.sy-column-minor-side {
+  flex: 0 0 auto;
+  width: 92px;
+  padding-top: 4px;
+  text-align: right;
+}
+
+.sy-column-minor-count {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.74rem;
+  color: var(--sy-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sy-column-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--sy-line);
+  overflow: hidden;
+}
+
+.sy-column-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--sy-jade);
+  border-radius: 2px;
+}
+
+/* 全部篇目 */
+.sy-column-index { margin-top: 1.6rem; }
+
+.sy-column-index-name {
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--sy-line);
+  font-family: var(--sy-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--sy-ink);
+}
+
+.sy-column-index-count {
+  margin-left: 10px;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--sy-muted);
+}
+
+.sy-column-index-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 0 24px;
+}
+
+.sy-column-index-list li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--sy-line);
+}
+
+.sy-column-index-list a {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--sy-ink-2);
+  text-decoration: none;
+}
+
+.sy-column-index-list a:hover { color: var(--sy-jade); }
+
+.sy-column-index-meta {
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  color: var(--sy-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sy-columns-content {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--sy-line);
+}
+
+@media (max-width: 700px) {
+  .sy-column-minor { flex-direction: column; gap: 12px; }
+  .sy-column-minor-side { width: 100%; text-align: left; }
+  .sy-column-index-list { grid-template-columns: 1fr; }
+}
+
+/* 手动切换到暗色主题时，custom.css 的 prefers-color-scheme 规则不生效，这里兜底 */
+:root[data-theme="dark"] .column-card {
+  background: var(--sy-surface);
+  border-color: var(--sy-line);
+}
+:root[data-theme="dark"] .column-body h3 { color: var(--sy-ink); }
+:root[data-theme="dark"] .column-body p { color: var(--sy-ink-2); }

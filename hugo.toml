@@ -158,23 +158,23 @@ rssLimit = 50
     weight = 20
   [[menu.main]]
     identifier = 'works'
+    parent = 'more'
     name = '著述'
     url = '/works/'
-    weight = 25
+    weight = 75
   [[menu.main]]
     identifier = 'courses'
     name = '课程'
     url = '/courses/'
     weight = 30
-  # 2026-11-06 定位升级：专栏 / 儒释道 / 哲学思考 已并入专题或降级到「更多」，
-  # 腾出的位交给「研究」「著述」；页面与 URL 全部保留（不删页、无需 aliases）。
-  # 主导航 6 项，相对升级前的 7 项净增 0。
+  # 2026-12-09 专栏上位：专栏是读者「从哪开始读」的入口，比著述更该露在外面。
+  # 著述目前仍是骨架（1 条样稿），降到「更多」。主导航仍为 6 项，净增 0。
   [[menu.main]]
     identifier = 'columns'
-    parent = 'more'
     name = '专栏'
     url = '/columns/'
-    weight = 78
+    weight = 35
+  # 2026-11-06 定位升级：儒释道 / 哲学思考 降级到「更多」，页面与 URL 全部保留。
   [[menu.main]]
     identifier = 'wisdom'
     parent = 'more'

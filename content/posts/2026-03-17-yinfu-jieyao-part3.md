@@ -8,8 +8,9 @@ tags:
   - 道家
   - 修行
   - 哲学
-series:
-  - 阴符解要系列
+categories: ["经典解读"]
+series: ["阴符经"]
+weight: 4
 ---
 
 

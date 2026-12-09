@@ -1,0 +1,160 @@
+{{ define "main" }}
+{{- /* 专栏总览（2026-12-09 重构）
+       专栏 = 一个 series 标签，页面全部从 data/columns.yaml + content 的 series
+       自动聚合。加专栏、加篇目都不需要改这里，也不需要手写 HTML 卡片。
+       一篇内容可以是文章、视频、音频、研究，只要打了同名 series 就进同一个专栏。 */ -}}
+
+{{- $cfg := site.Data.columns -}}
+{{- $min := $cfg.minFinished | default 3 -}}
+{{- $groups := slice -}}
+
+{{- range $c := $cfg.items -}}
+  {{- $name := $c.matchSeries -}}
+  {{- $pages := slice -}}
+  {{- range $p := site.RegularPages -}}
+    {{- with $p.Params.series -}}
+      {{- if in . $name -}}{{- $pages = $pages | append $p -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- /* 顺序：显式 weight 优先，其余按日期。两种数据不会混在同一专栏里。 */ -}}
+  {{- $plain := where $pages "Params.weight" nil -}}
+  {{- $weighted := where $pages "Params.weight" "!=" nil -}}
+  {{- $ordered := $plain.ByDate -}}
+  {{- range $weighted.ByWeight -}}{{- $ordered = $ordered | append . -}}{{- end -}}
+
+  {{- $count := len $pages -}}
+  {{- $target := $c.targetCount | default $count -}}
+  {{- $done := ge $count $target -}}
+  {{- $last := "" -}}
+  {{- with $pages -}}{{- $last = (index (sort . "Date" "desc") 0).Date.Format "2006-01-02" -}}{{- end -}}
+
+  {{- $nArt := 0 }}{{ $nVid := 0 }}{{ $nAud := 0 }}{{ $nOth := 0 -}}
+  {{- range $pages -}}
+    {{- if eq .Section "posts" }}{{ $nArt = add $nArt 1 }}
+    {{- else if eq .Section "videos" }}{{ $nVid = add $nVid 1 }}
+    {{- else if eq .Section "audio" }}{{ $nAud = add $nAud 1 }}
+    {{- else }}{{ $nOth = add $nOth 1 }}{{ end -}}
+  {{- end -}}
+  {{- $forms := slice -}}
+  {{- if gt $nArt 0 }}{{ $forms = $forms | append (printf "文章 %d" $nArt) }}{{ end -}}
+  {{- if gt $nVid 0 }}{{ $forms = $forms | append (printf "视频 %d" $nVid) }}{{ end -}}
+  {{- if gt $nAud 0 }}{{ $forms = $forms | append (printf "音频 %d" $nAud) }}{{ end -}}
+  {{- if gt $nOth 0 }}{{ $forms = $forms | append (printf "其他 %d" $nOth) }}{{ end -}}
+
+  {{- $first := "" -}}
+  {{- with $ordered -}}{{- $first = (index . 0).RelPermalink -}}{{- end -}}
+  {{- $start := $c.start | default $first -}}
+
+  {{- $groups = $groups | append (dict
+      "name" $name "cfg" $c "count" $count "target" $target "done" $done
+      "last" $last "forms" (delimit $forms " · ") "start" $start "pages" $ordered) -}}
+{{- end -}}
+
+{{- $major := slice -}}
+{{- $minor := slice -}}
+{{- $majorDone := slice -}}
+{{- $majorRun := slice -}}
+{{- range $g := $groups -}}
+  {{- if ge $g.count $min -}}
+    {{- if $g.done }}{{ $majorDone = $majorDone | append $g }}{{ else }}{{ $majorRun = $majorRun | append $g }}{{ end -}}
+  {{- else -}}
+    {{- $minor = $minor | append $g -}}
+  {{- end -}}
+{{- end -}}
+{{- $major = $majorDone | append $majorRun -}}
+
+<div class="sy-wrap sy-columns-page">
+
+  <header class="sy-page-head">
+    <p class="sy-kicker">COLUMNS</p>
+    <h1>{{ .Title }}</h1>
+    <p class="sy-page-lead">{{ .Description }}</p>
+    {{- with .Params.lead }}
+    <p class="sy-columns-lead">{{ . | markdownify }}</p>
+    {{- end }}
+  </header>
+
+  {{- if $major }}
+  <section class="sy-columns-section" aria-labelledby="sy-col-major">
+    <h2 class="sy-columns-title" id="sy-col-major">成卷的专栏</h2>
+    <p class="sy-columns-note">已经写够篇数、可以从头读到尾的那些。</p>
+
+    <div class="columns-grid">
+      {{- range $g := $major }}
+      <a class="column-card" href="{{ $g.start }}">
+        <div class="column-cover" style="--c1:{{ $g.cfg.c1 }};--c2:{{ $g.cfg.c2 }}">
+          <span class="column-badge">{{ if $g.done }}已完结{{ else }}连载中{{ end }}</span>
+          <span class="column-cover-title">{{ range $i, $l := $g.cfg.coverLines }}{{ if $i }}<br>{{ end }}{{ $l }}{{ end }}</span>
+          <span class="column-cover-sub">{{ $g.cfg.sub }}</span>
+        </div>
+        <div class="column-body">
+          <h3>{{ $g.name }}</h3>
+          <p>{{ $g.cfg.intro }}</p>
+          <div class="column-meta">
+            <span class="tag-count">{{ $g.count }} 篇</span>
+            <span class="column-progress">{{ if $g.done }}共 {{ $g.count }} 篇 · 已完结{{ else }}计划 {{ $g.target }} 篇 · 已更 {{ $g.count }}{{ end }}</span>
+          </div>
+          {{- if $g.forms }}
+          <div class="column-forms">{{ $g.forms }}　最近更新 {{ $g.last }}</div>
+          {{- end }}
+          <span class="column-link">{{ if $g.done }}从第一篇读起{{ else }}从已更的第一篇读起{{ end }} →</span>
+        </div>
+      </a>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{- if $minor }}
+  <section class="sy-columns-section" aria-labelledby="sy-col-minor">
+    <h2 class="sy-columns-title" id="sy-col-minor">正在连载</h2>
+    <p class="sy-columns-note">篇数还不成卷，先按篇读。够 {{ $min }} 篇就自动挪到上面去。</p>
+
+    <ul class="sy-column-minor-list">
+      {{- range $g := $minor }}
+      <li class="sy-column-minor">
+        <div class="sy-column-minor-main">
+          <a class="sy-column-minor-name" href="{{ $g.start }}">{{ $g.name }}</a>
+          <p class="sy-column-minor-intro">{{ $g.cfg.intro }}</p>
+          <p class="sy-column-minor-meta">已更 {{ $g.count }} 篇 · 计划 {{ $g.target }} 篇{{ with $g.forms }} · {{ . }}{{ end }}{{ with $g.last }} · 最近 {{ . }}{{ end }}</p>
+        </div>
+        <div class="sy-column-minor-side">
+          <div class="sy-column-bar" role="img" aria-label="完成度 {{ $g.count }} / {{ $g.target }}">
+            <span style="width:{{ math.Round (mul (div (float $g.count) (float $g.target)) 100) }}%"></span>
+          </div>
+          <span class="sy-column-minor-count">{{ $g.count }} / {{ $g.target }}</span>
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+
+  {{- if gt (len $major) 0 }}
+  <section class="sy-columns-section" aria-labelledby="sy-col-index">
+    <h2 class="sy-columns-title" id="sy-col-index">全部篇目</h2>
+    <p class="sy-columns-note">按专栏分组、按时序排列，方便你直接跳到某一篇。</p>
+
+    {{- range $g := $major }}
+    <div class="sy-column-index">
+      <h3 class="sy-column-index-name">{{ $g.name }}<span class="sy-column-index-count">{{ $g.count }} 篇</span></h3>
+      <ol class="sy-column-index-list">
+        {{- range $g.pages }}
+        <li>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          <span class="sy-column-index-meta">{{ .Date.Format "2006-01-02" }}{{ if ne .Section "posts" }} · {{ if eq .Section "videos" }}视频{{ else if eq .Section "audio" }}音频{{ else if eq .Section "research" }}研究{{ else }}{{ .Section }}{{ end }}{{ end }}</span>
+        </li>
+        {{- end }}
+      </ol>
+    </div>
+    {{- end }}
+  </section>
+  {{- end }}
+
+  <div class="post-content sy-columns-content">
+    {{ .Content }}
+  </div>
+
+</div>
+{{ end }}

@@ -4,6 +4,8 @@ date: 2026-03-05T00:00:00+08:00
 draft: false
 tags: ["阴符经", "道家", "修身养性", "传统文化"]
 categories: ["经典解读"]
+series: ["阴符经"]
+weight: 2
 description: "《阴符经》是中国古代道家智慧奇书，本文深入解读其蕴含的实用哲理，探讨天人合一、性命双修的修养之道。"
 showToc: true
 ---

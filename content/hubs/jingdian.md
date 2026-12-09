@@ -25,12 +25,12 @@ seriesList:
   - name: "鬼谷子的术"
     key: "鬼谷子的术"
     note: "从捭阖开始，逐篇对应原书"
-  - name: "阴符解要"
-    key: "阴符解要系列"
-    note: "上、中、下三篇"
+  - name: "阴符经"
+    key: "阴符经"
+    note: "总纲「观天之道」加解要上、中、下"
 match:
   categories: ["经典解读", "国学"]
-  series: ["鬼谷子的术", "阴符解要系列"]
+  series: ["鬼谷子的术", "阴符经"]
   sections: []
 ---
 
