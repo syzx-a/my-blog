@@ -94,8 +94,12 @@ gtag('config', '{{ . }}');
 <script>
 if ('serviceWorker' in navigator && /(^|\.)syzx\.space$/.test(location.hostname)) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('/sw.js').then(function (reg) {
-      // SW 版本由构建时间戳决定，回到前台时主动查一次，新版本当次就生效
+    /* 注册 URL 带构建时间戳：Cloudflare 对 .js 有 4 小时托管缓存，
+       会盖掉 vercel.json 里 /sw.js 的 no-cache，靠响应头不可靠。
+       查询串随构建变化 → CDN 必然 MISS，新 SW 一定拿得到；
+       updateViaCache:'none' 让浏览器查更新时也绕开 HTTP 缓存。 */
+    var swUrl = '/sw.js?v={{ now.Unix }}';
+    navigator.serviceWorker.register(swUrl, { updateViaCache: 'none' }).then(function (reg) {
       document.addEventListener('visibilitychange', function () {
         if (document.visibilityState === 'visible') reg.update().catch(function () {});
       });
