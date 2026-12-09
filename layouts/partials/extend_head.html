@@ -79,3 +79,27 @@ gtag('js', new Date());
 gtag('config', '{{ . }}');
 </script>
 {{- end }}
+
+{{- /* ===== 清源精舍 PWA（2026-11-13，2026-12-09 补 capabile 兼容与更新检查）=====
+       theme-color 与 apple-touch-icon 由 PaperMod 按 hugo.toml 的 [params.assets] 输出，
+       这里不重复写，避免首页出现两个 theme-color / 两个 apple-touch-icon。
+       只在自有域注册 SW，避免本地预览 / 镜像域误缓存。
+       回退：删掉本段 + static/manifest.webmanifest + layouts/index.sw.js
+       以及 hugo.toml 里的 [outputFormats.SW] 与 outputs.home 中的 SW。 */ -}}
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="清源精舍">
+<script>
+if ('serviceWorker' in navigator && /(^|\.)syzx\.space$/.test(location.hostname)) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').then(function (reg) {
+      // SW 版本由构建时间戳决定，回到前台时主动查一次，新版本当次就生效
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') reg.update().catch(function () {});
+      });
+    }).catch(function () {});
+  });
+}
+</script>

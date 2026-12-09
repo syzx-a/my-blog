@@ -64,6 +64,7 @@ rssLimit = 50
     favicon16x16 = '/favicon-16x16.png'
     favicon32x32 = '/favicon-32x32.png'
     apple_touch_icon = '/apple-touch-icon.png'
+    theme_color = '#0B1B33'
     
   [params.profileMode]
     enabled = false
@@ -253,8 +254,26 @@ rssLimit = 50
     weight = 100
 
 # 输出格式
+# AppData：独立于站内搜索索引 index.json，供 PWA / App 读取的结构化数据源。
+# 复用内置 application/json，输出 /appdata.json；index.json 的字段保持不动，站内搜索不受影响。
+[outputFormats.AppData]
+  mediaType = "application/json"
+  baseName = "appdata"
+  isPlainText = true
+  notAlternative = true
+
+# SW：service worker 由模板生成，构建时把时间戳写进 VERSION（layouts/index.sw.js → /sw.js）。
+# 好处是每次部署自动换代缓存，不依赖手工提升版本号——手工维护必然漏。
+# 必须输出到站点根目录：SW 的 scope 由脚本路径决定，放子目录管不到整站。
+[outputFormats.SW]
+  mediaType = "text/javascript"
+  baseName = "sw"
+  isPlainText = true
+  notAlternative = true
+  permalinkable = false
+
 [outputs]
-  home = ["HTML", "RSS", "JSON"]
+  home = ["HTML", "RSS", "JSON", "AppData", "SW"]
   section = ["HTML", "RSS"]
   taxonomy = ["HTML", "RSS"]
   term = ["HTML", "RSS"]

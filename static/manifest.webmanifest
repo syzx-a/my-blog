@@ -1,0 +1,63 @@
+{
+  "name": "清源精舍 · 实用哲学",
+  "short_name": "清源精舍",
+  "description": "以经典为根，以日用为归。经典解读、内观修心与日课修学。",
+  "lang": "zh-CN",
+  "id": "/",
+  "start_url": "/app/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B1B33",
+  "theme_color": "#0B1B33",
+  "categories": ["education", "lifestyle", "books"],
+  "icons": [
+    {
+      "src": "/images/pwa/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/pwa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/pwa/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/images/pwa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "静坐日课",
+      "short_name": "静坐",
+      "description": "直接打开静坐计时与今日打卡",
+      "url": "/app/#tab=daily",
+      "icons": [{ "src": "/images/pwa/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "修学次第",
+      "short_name": "次第",
+      "description": "按系列顺序继续读",
+      "url": "/app/#tab=path",
+      "icons": [{ "src": "/images/pwa/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "修学笔记",
+      "short_name": "笔记",
+      "description": "记下今日所思",
+      "url": "/app/#tab=notes",
+      "icons": [{ "src": "/images/pwa/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

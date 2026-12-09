@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1B33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="清源精舍">
+<meta name="description" content="把清源精舍装到手机桌面：安卓与 iPhone 的安装步骤。不用应用商店，不用登录。">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/install/install.css">
+<title>装到手机桌面 · 清源精舍</title>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div class="hero-icon" aria-hidden="true"><i></i></div>
+    <p class="hero-kicker">清源精舍</p>
+    <h1>装到手机桌面</h1>
+    <p class="hero-sub">每天一点开就能静坐、记日课、顺着次第读。<br>不用应用商店，不用登录，不花钱。</p>
+    <a class="hero-open" href="/app/">先看看里面 →</a>
+  </header>
+
+  <p class="env-line">已识别：<span id="envBadge">正在判断设备…</span></p>
+
+  <main class="guides">
+
+    <!-- 微信 / App 内置浏览器：完全不能装，必须先出去 -->
+    <section class="guide guide-warn" data-env="inapp" hidden>
+      <div class="guide-tag">当前在 App 内置浏览器里</div>
+      <h2>先换到浏览器打开</h2>
+      <p class="lead">微信、QQ、企业微信、钉钉的内置浏览器<b>不能把网页装到桌面</b>，需要先走出去。</p>
+      <ol class="steps">
+        <li><span>1</span>点右上角 <b>···</b>（iPhone 同样是右上角）</li>
+        <li><span>2</span>选 <b>在浏览器打开</b>（iPhone 上叫「在 Safari 中打开」）</li>
+        <li><span>3</span>回到这一页，按下面对应系统的步骤装</li>
+      </ol>
+      <div class="url-box">
+        <p>如果微信提示「无法访问」或这一页打不开，长按复制下面的网址，粘到浏览器地址栏：</p>
+        <code id="siteUrl">https://syzx.space/install/</code>
+        <button type="button" class="btn-copy" id="btnCopyUrl">复制网址</button>
+      </div>
+      <p class="foot-note">安卓手机推荐 Chrome、Edge、三星浏览器；iPhone 只能用 Safari。</p>
+    </section>
+
+    <!-- 安卓：可一键安装，也必须给国产浏览器的手动兜底 -->
+    <section class="guide" data-env="android" hidden>
+      <div class="guide-tag guide-tag-ok">安卓手机</div>
+      <h2>两种方式，任选一种</h2>
+
+      <div class="onekey" id="oneKeyBlock" hidden>
+        <p class="lead"><b>方式一 · 一键安装</b><br>这个浏览器支持直接安装，点一下就会弹出系统确认框。</p>
+        <button type="button" class="btn-big" id="btnInstall">一键安装到桌面</button>
+        <p class="foot-note">确认框里点「安装 / 添加」即可。装好后图标会出现在桌面和应用列表。</p>
+      </div>
+
+      <div class="manual" id="manualBlock">
+        <p class="lead"><b>浏览器菜单安装（所有安卓手机都适用）</b></p>
+        <ol class="steps">
+          <li><span>1</span>用浏览器打开本页，点右上角 <b>⋮</b> 或底部 <b>☰</b> 菜单</li>
+          <li><span>2</span>找 <b>安装应用</b> 或 <b>添加到主屏幕 / 添加到桌面</b></li>
+          <li><span>3</span>名称保持「清源精舍」，确认添加</li>
+        </ol>
+        <div class="browser-grid">
+          <div><b>Chrome / Edge</b><span>菜单 → 安装应用（优先选这个，无地址栏）</span></div>
+          <div><b>三星浏览器</b><span>右下 ☰ → 添加页面到 → 主屏幕</span></div>
+          <div><b>华为 / 小米 / OPPO / vivo</b><span>菜单 → 添加到桌面 / 桌面快捷方式</span></div>
+          <div><b>夸克 / QQ 浏览器 / UC</b><span>菜单 → 添加到主屏幕；若只有「添加书签」就换 Chrome</span></div>
+        </div>
+        <p class="foot-note">国产自带浏览器有时只能生成「网页快捷方式」，点开会带地址栏，但日课、计时、笔记照样能用；想要完整离线体验，建议用 Chrome 或 Edge 装一次。</p>
+      </div>
+
+      <div class="callout">
+        <b>为什么有的手机装出来是「真应用」，有的只是图标？</b>
+        <p>装在有 Google 服务的设备上，Chrome 会生成一个真正的安装包（WebAPK），能在「设置 → 应用」里看到、能卸载、有多任务卡片。国内多数手机没有这套服务，就退化成桌面快捷方式 —— <b>功能一样，只是少了应用列表里的条目</b>。两种都不需要应用商店。</p>
+      </div>
+    </section>
+
+    <!-- iPhone Safari -->
+    <section class="guide" data-env="ios-safari" hidden>
+      <div class="guide-tag guide-tag-ok">iPhone / iPad · Safari</div>
+      <h2>三步装好</h2>
+      <ol class="steps">
+        <li><span>1</span>点屏幕<b>底部中间的分享按钮</b>（方框向上箭头 ↑）</li>
+        <li><span>2</span>在列表里下滑，找到 <b>添加到主屏幕</b></li>
+        <li><span>3</span>右上角点 <b>添加</b></li>
+      </ol>
+      <p class="foot-note">装好后从桌面图标打开，是全屏、没有地址栏的「清源精舍」。⚠️ iPhone 上只有 Safari 有这个选项，微信、Chrome、夸克里都找不到。</p>
+      <div class="callout">
+        <b>离线与数据</b>
+        <p>读过的文章在断网时仍可打开；日课、已读、笔记只存在这台手机上，不上传、不登录，清除浏览器数据会一并丢失，重要笔记记得在「笔记」里导出 .md。</p>
+      </div>
+    </section>
+
+    <!-- iPhone 非 Safari -->
+    <section class="guide guide-warn" data-env="ios-other" hidden>
+      <div class="guide-tag">iPhone / iPad · 当前不是 Safari</div>
+      <h2>请用 Safari 打开</h2>
+      <p class="lead">iPhone 上只有 Safari 能把网页装到主屏幕，其他浏览器没有这个选项。</p>
+      <ol class="steps">
+        <li><span>1</span>长按复制网址：<code>https://syzx.space/install/</code></li>
+        <li><span>2</span>打开 <b>Safari</b>，粘贴访问</li>
+        <li><span>3</span>底部分享 → 添加到主屏幕 → 添加</li>
+      </ol>
+      <div class="url-box">
+        <button type="button" class="btn-copy" id="btnCopyUrl2">复制网址</button>
+      </div>
+    </section>
+
+    <!-- 已安装 -->
+    <section class="guide guide-done" data-env="installed" hidden>
+      <div class="guide-tag guide-tag-ok">已经装好了</div>
+      <h2>桌面图标已经就位</h2>
+      <p class="lead">以后直接从桌面点「清源精舍」打开，不用再经过浏览器。</p>
+      <a class="btn-big" href="/app/">打开清源精舍</a>
+      <p class="foot-note">这一页可以发给还没装的同修：<code>https://syzx.space/install/</code></p>
+    </section>
+
+    <!-- 电脑 -->
+    <section class="guide" data-env="desktop" hidden>
+      <div class="guide-tag">电脑上</div>
+      <h2>发到手机上再装</h2>
+      <p class="lead">把下面这个网址发到手机（微信发给自己、备忘录、扫码都行），在手机浏览器里打开，就会自动显示对应系统的步骤。</p>
+      <div class="url-box">
+        <code id="siteUrl2">https://syzx.space/install/</code>
+        <button type="button" class="btn-copy" id="btnCopyUrl3">复制网址</button>
+      </div>
+      <p class="foot-note">电脑上的 Chrome / Edge 也可以直接点地址栏右侧的「安装」图标，把清源精舍装成桌面应用。</p>
+    </section>
+
+    <details class="others" id="otherGuides">
+      <summary>其他系统怎么装 / 转给用不同手机的同修</summary>
+      <div class="others-body">
+        <h3>安卓</h3>
+        <p>Chrome / Edge 右上角 ⋮ → 安装应用；华为、小米、三星、夸克等自带浏览器 → 菜单 → 添加到主屏幕 / 桌面。微信里必须先「··· → 在浏览器打开」。</p>
+        <h3>iPhone / iPad</h3>
+        <p>必须用 <b>Safari</b> 打开 → 底部分享 → 添加到主屏幕 → 添加。微信里点「··· → 在 Safari 中打开」。</p>
+        <h3>共同的前提</h3>
+        <p>网址是 <code>https://syzx.space/install/</code>。不走应用商店、不登录、不付费；所有记录只存本机。</p>
+      </div>
+    </details>
+
+  </main>
+
+  <footer class="page-foot">
+    <p>清源精舍 · 以经典为根，以日用为归</p>
+    <p><a href="/">回到网站</a> · <a href="/app/">直接打开应用</a></p>
+  </footer>
+
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/install/install.js"></script>
+</body>
+</html>

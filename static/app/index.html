@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#0B1B33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="清源精舍">
+<meta name="description" content="清源精舍：静坐日课、修学次第、经典阅读与修学笔记。">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/app/app.css">
+<title>清源精舍</title>
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i></span>
+      <div class="brand-text">
+        <h1>清源精舍</h1>
+        <p id="todayLabel">以经典为根，以日用为归</p>
+      </div>
+    </div>
+    <button class="icon-btn" id="btnSettings" type="button" aria-label="设置">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.56 1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.9a1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.56 1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.09A1.7 1.7 0 0 0 21 10a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+    </button>
+  </header>
+
+  <div class="install-hint" id="installHint" hidden>
+    <span class="ih-mark" aria-hidden="true"><i></i></span>
+    <div class="ih-body">
+      <strong>把清源精舍装到桌面</strong>
+      <p>以后点开图标就能静坐、记日课。</p>
+    </div>
+    <button type="button" class="ih-go" id="btnInstallGo">查看步骤</button>
+    <button type="button" class="ih-close" id="btnInstallClose" aria-label="不再提示">×</button>
+  </div>
+
+  <main class="main">
+
+    <section class="panel is-active" id="panel-daily">
+      <div class="card quote-card">
+        <div class="card-kicker">今日一句</div>
+        <blockquote id="dailyQuote">正在取一句…</blockquote>
+        <div class="quote-source" id="dailyQuoteSource"></div>
+        <a class="text-link" id="dailyQuoteLink" href="/" hidden>去读这篇 →</a>
+      </div>
+
+      <div class="card timer-card">
+        <div class="card-head">
+          <div class="card-kicker">静坐</div>
+          <div class="timer-state" id="timerState">未开始</div>
+        </div>
+        <div class="timer-wrap">
+          <svg class="timer-ring" viewBox="0 0 220 220" aria-hidden="true">
+            <circle class="ring-bg" cx="110" cy="110" r="96"/>
+            <circle class="ring-fg" id="ringFg" cx="110" cy="110" r="96"/>
+          </svg>
+          <div class="timer-center">
+            <div class="timer-time" id="timerTime">10:00</div>
+            <div class="timer-hint" id="timerHint">选定时长后开始</div>
+          </div>
+        </div>
+        <div class="duration-row" id="durationRow">
+          <button type="button" class="chip is-on" data-min="10">10 分</button>
+          <button type="button" class="chip" data-min="15">15 分</button>
+          <button type="button" class="chip" data-min="20">20 分</button>
+          <button type="button" class="chip" data-min="30">30 分</button>
+          <button type="button" class="chip" data-min="custom">自定</button>
+        </div>
+        <div class="custom-row" id="customRow" hidden>
+          <label for="customMin">自定义分钟</label>
+          <input id="customMin" type="number" min="1" max="180" value="45" inputmode="numeric">
+          <button type="button" class="btn-ghost" id="customApply">应用</button>
+        </div>
+        <div class="timer-actions">
+          <button type="button" class="btn-primary" id="btnTimerStart">开始静坐</button>
+          <button type="button" class="btn-ghost" id="btnTimerReset">重置</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-kicker">日课</div>
+          <div class="streak" id="streakText">连续 0 天</div>
+        </div>
+        <button type="button" class="checkin-btn" id="btnCheckin">
+          <span class="checkin-dot" aria-hidden="true"></span>
+          <span id="checkinLabel">今日打卡</span>
+        </button>
+        <div class="heatmap" id="heatmap" aria-label="最近 28 天日课记录"></div>
+        <p class="card-note">点格子可补记或取消。记录只存在这台设备上。</p>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-path">
+      <div class="section-lead">
+        <h2>修学次第</h2>
+        <p>按系列排好的读法，顺着走，不必挑。读过一篇就勾一篇。</p>
+      </div>
+      <div id="pathList" class="stack"></div>
+    </section>
+
+    <section class="panel" id="panel-read">
+      <div class="section-lead">
+        <h2>经典阅读</h2>
+        <p>站内文章，点开读原文。收藏留在这台设备上。</p>
+      </div>
+      <div class="search-row">
+        <input id="readSearch" type="search" placeholder="找标题、摘要或标签" autocomplete="off">
+      </div>
+      <div class="filter-row">
+        <button type="button" class="chip is-on" data-filter="all">全部</button>
+        <button type="button" class="chip" data-filter="fav">收藏</button>
+        <span class="filter-count" id="readCount"></span>
+      </div>
+      <div id="readList" class="stack"></div>
+    </section>
+
+    <section class="panel" id="panel-notes">
+      <div class="section-lead">
+        <h2>修学笔记</h2>
+        <p>想到就记，可导出 Markdown 直接放进 Obsidian。</p>
+      </div>
+      <div class="card editor-card">
+        <textarea id="noteInput" rows="4" placeholder="今日所思、静坐中的体会、读到的一句话…"></textarea>
+        <div class="editor-foot">
+          <select id="noteRef" aria-label="关联文章"><option value="">不关联文章</option></select>
+          <button type="button" class="btn-primary btn-sm" id="btnNoteSave">记下</button>
+        </div>
+      </div>
+      <div class="note-tools">
+        <button type="button" class="btn-ghost btn-sm" id="btnNoteExport">导出 .md</button>
+        <button type="button" class="btn-ghost btn-sm" id="btnNoteCopy">复制 Markdown</button>
+        <span class="filter-count" id="noteCount"></span>
+      </div>
+      <div id="noteList" class="stack"></div>
+    </section>
+
+  </main>
+
+  <nav class="tabbar" aria-label="主导航">
+    <button type="button" class="tab is-on" data-tab="daily">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>
+      <span>日课</span>
+    </button>
+    <button type="button" class="tab" data-tab="path">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 6h11M4 12h16M4 18h8"/><circle cx="19" cy="6" r="1.6"/><circle cx="16" cy="18" r="1.6"/></svg>
+      <span>次第</span>
+    </button>
+    <button type="button" class="tab" data-tab="read">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.8 5 6.5 4.6 3.5 5v13c3-.4 6.3 0 8.5 1.5 2.2-1.5 5.5-1.9 8.5-1.5V5c-3-.4-6.3 0-8.5 1.5z"/><path d="M12 6.5v13"/></svg>
+      <span>阅读</span>
+    </button>
+    <button type="button" class="tab" data-tab="notes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5z"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4"/></svg>
+      <span>笔记</span>
+    </button>
+  </nav>
+</div>
+
+<div class="sheet-mask" id="sheetMask" hidden></div>
+<div class="sheet" id="settingsSheet" hidden>
+  <div class="sheet-head"><h2>设置</h2><button type="button" class="icon-btn" id="btnSheetClose" aria-label="关闭">×</button></div>
+  <div class="setting-row"><span>正文字号</span><div class="seg" id="fontSeg"><button type="button" data-size="s">小</button><button type="button" data-size="m" class="is-on">中</button><button type="button" data-size="l">大</button></div></div>
+  <div class="setting-row"><span>静坐结束自动打卡</span><button type="button" class="switch is-on" id="swAutoCheck" aria-label="切换"><i></i></button></div>
+  <div class="setting-row"><span>结束提示音</span><button type="button" class="switch is-on" id="swChime" aria-label="切换"><i></i></button></div>
+  <div class="setting-row"><span>安装到手机桌面</span><button type="button" class="btn-ghost btn-sm" id="btnInstallHelp">查看步骤</button></div>
+  <div class="setting-row"><span>本地数据</span><button type="button" class="btn-ghost btn-sm" id="btnClearData">清空</button></div>
+  <p class="sheet-note">所有记录仅存于本设备浏览器，不上传、不登录。清除浏览器数据会一并丢失，重要笔记请及时导出。</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/app/app.js"></script>
+</body>
+</html>

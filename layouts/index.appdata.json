@@ -1,0 +1,27 @@
+{{- /* 清源精舍应用数据源（2026-11-13）
+       与 layouts/_default/index.json（站内搜索索引）相互独立：
+       那份为 fuse.js 服务、正文截断 900 字；这份只给 PWA / App 用，
+       带 series / weight / date / categories，用来排「修学次第」与每日一句。
+       删掉本文件 + hugo.toml 里的 AppData 配置即可完全回退。 */ -}}
+{{- $items := slice -}}
+{{- range site.RegularPages -}}
+  {{- if and (not .Params.searchHidden) (ne .Layout `archives`) (ne .Layout `search`) -}}
+    {{- $items = $items | append (dict
+        "title" .Title
+        "url" .RelPermalink
+        "permalink" .Permalink
+        "summary" (.Summary | plainify | truncate 200)
+        "date" (.Date.Format "2006-01-02")
+        "lastmod" (.Lastmod.Format "2006-01-02")
+        "section" .Section
+        "series" .Params.series
+        "weight" .Weight
+        "categories" .Params.categories
+        "tags" .Params.tags
+        "readingTime" .ReadingTime
+        "wordCount" .WordCount
+        "isArticle" (gt .Date.Year 2000)
+    ) -}}
+  {{- end -}}
+{{- end -}}
+{{- dict "site" site.Title "count" (len $items) "items" $items | jsonify -}}
