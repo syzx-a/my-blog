@@ -30,6 +30,9 @@ rssLimit = 50
   brandKicker = '实用哲学 · 识微堂'
   brandTagline = '以经典为根，以日用为归'
   brandLead = '把《论语》《道德经》《金刚经》《鬼谷子》读回今天的日子里。这里不把经典供在神坛上，只讲它怎么落在静坐、说话、做事上。'
+
+  # 首页「最新文章」去重：同一连载系列最多占 N 席（0 表示不限制）
+  latestSeriesCap = 2
   authorRole = '传统文化研究者 · 经典思想辨析'
   authorMotto = '古为今用，知行合一'
   licenseName = 'CC BY 4.0'

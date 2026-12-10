@@ -1,7 +1,48 @@
 {{- define "main" -}}
 {{- $all := where site.RegularPages "Type" "in" (slice "posts" "philosophy" "wisdom" "videos" "audio" "research") -}}
 {{- $hubs := (site.GetPage "hubs").Pages.ByWeight -}}
-{{- $recent := first 6 (sort $all "Date" "desc") -}}
+
+{{/* 首页「最新文章」：同一连载系列最多占 N 席，避免单一系列刷屏。
+     N 由 hugo.toml 的 params.latestSeriesCap 控制（默认 2，设 0 关闭）。
+     排序先按路径降序、再按日期降序（Hugo sort 稳定），
+     这样同日期内编号靠后（更新）的那篇排在前面。 */}}
+{{- $capN := 2 -}}
+{{- if isset site.Params "latestseriescap" -}}{{- $capN = int site.Params.latestSeriesCap -}}{{- end -}}
+{{- $sorted := sort (sort $all "RelPermalink" "desc") "Date" "desc" -}}
+{{- $recent := slice -}}
+{{- $pickedUrls := slice -}}
+{{- $seriesCount := dict -}}
+{{- range $sorted -}}
+  {{- if lt (len $recent) 6 -}}
+    {{- $key := "" -}}
+    {{- with .Params.series -}}
+      {{- if reflect.IsSlice . -}}{{- $key = delimit . "||" -}}{{- else -}}{{- $key = printf "%v" . -}}{{- end -}}
+    {{- end -}}
+    {{- $ok := true -}}
+    {{- if and $key (gt $capN 0) -}}
+      {{- $n := index $seriesCount $key | default 0 -}}
+      {{- if ge $n $capN -}}
+        {{- $ok = false -}}
+      {{- else -}}
+        {{- $seriesCount = merge $seriesCount (dict $key (add $n 1)) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if $ok -}}
+      {{- $recent = $recent | append . -}}
+      {{- $pickedUrls = $pickedUrls | append .RelPermalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{/* 兜底：系列门槛太高、凑不满 6 篇时，按原日期顺序回填 */}}
+{{- if lt (len $recent) 6 -}}
+  {{- range $sorted -}}
+    {{- if lt (len $recent) 6 -}}
+      {{- if not (in $pickedUrls .RelPermalink) -}}
+        {{- $recent = $recent | append . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
 
 <section class="sy-hero">
   <div class="sy-wrap sy-hero-grid">
